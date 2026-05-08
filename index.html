@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Saffron Grove — Fine Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --gold:#C8A951;--gold2:#E8C96A;--gold3:#F5E0A0;
+  --dark:#0A0806;--dark2:#120F0A;--dark3:#1C1610;--dark4:#241E14;
+  --cream:#F2E8D5;--cream2:#D9C9A8;
+  --green:#16311F;--green2:#1E4228;
+  --text:#EDE0C8;--text2:#A89070;--text3:#5A4A32;
+  --red:#8B1E1E;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--dark);color:var(--text);
+  max-width:430px;margin:0 auto;
+  min-height:100vh;overflow-x:hidden;
+  overflow-y:auto;
+}
+
+/* ── SPLASH ── */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--dark);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .8s ease, transform .8s ease;
+}
+#splash.hide{opacity:0;transform:translateY(-30px);pointer-events:none}
+.splash-logo{
+  width:90px;height:90px;border-radius:50%;
+  border:1px solid rgba(200,169,81,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;
+  animation:logoSpin 2s ease forwards, logoPulse 3s ease 2s infinite;
+  position:relative;
+}
+.splash-logo::before{
+  content:'';position:absolute;inset:-8px;border-radius:50%;
+  border:1px solid rgba(200,169,81,.15);
+  animation:ringExpand 2s ease forwards;
+}
+@keyframes logoSpin{0%{transform:scale(0) rotate(-180deg);opacity:0}70%{transform:scale(1.1) rotate(5deg)}100%{transform:scale(1) rotate(0deg);opacity:1}}
+@keyframes logoPulse{0%,100%{box-shadow:0 0 0 0 rgba(200,169,81,.3)}50%{box-shadow:0 0 0 12px rgba(200,169,81,0)}}
+@keyframes ringExpand{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.splash-name{
+  font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;
+  color:var(--cream);letter-spacing:4px;margin-top:20px;
+  animation:fadeUp .8s .5s ease both;
+}
+.splash-tag{
+  font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);
+  margin-top:8px;animation:fadeUp .8s .7s ease both;
+}
+.splash-bar{
+  width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin-top:28px;animation:barGrow 1s 1s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;padding-bottom:88px;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+.screen.active{display:block}
+.screen.visible{opacity:1;transform:translateY(0)}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:430px;max-width:100vw;
+  background:rgba(12,10,7,.92);
+  backdrop-filter:blur(20px);
+  border-top:1px solid rgba(200,169,81,.15);
+  display:flex;z-index:200;padding:10px 0 18px;
+}
+.nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:none;border:none;cursor:pointer;padding:4px;
+  color:var(--text3);transition:color .3s,transform .2s;
+  position:relative;
+}
+.nav-btn.active{color:var(--gold)}
+.nav-btn.active .nav-dot{opacity:1;transform:scaleX(1)}
+.nav-dot{
+  position:absolute;top:-10px;width:20px;height:2px;border-radius:2px;
+  background:var(--gold);opacity:0;transform:scaleX(0);transition:.3s;
+}
+.nav-btn svg{width:20px;height:20px;stroke-width:1.5}
+.nav-btn span{font-size:10px;font-weight:500;letter-spacing:.5px}
+.nav-btn:hover{transform:translateY(-2px);color:var(--gold2)}
+
+/* ═══════════ HOME ═══════════ */
+.hero{
+  position:relative;height:100vh;max-height:700px;
+  overflow:hidden;background:var(--dark);
+}
+.hero-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:var(--gold);opacity:0;
+  animation:particleFly linear infinite;
+}
+@keyframes particleFly{
+  0%{opacity:0;transform:translateY(0) scale(0)}
+  10%{opacity:.6}
+  90%{opacity:.3}
+  100%{opacity:0;transform:translateY(-100vh) scale(1.5)}
+}
+.hero-bg-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 70%,rgba(30,66,40,.55) 0%,transparent 70%),
+             radial-gradient(ellipse 40% 30% at 50% 50%,rgba(200,169,81,.08) 0%,transparent 60%);
+}
+.hero-lines{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(200,169,81,.03) 0px,rgba(200,169,81,.03) 1px,transparent 1px,transparent 60px),
+    repeating-linear-gradient(90deg,rgba(200,169,81,.03) 0px,rgba(200,169,81,.03) 1px,transparent 1px,transparent 60px);
+}
+.hero-content{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;
+}
+.hero-eyebrow{
+  font-size:10px;letter-spacing:6px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+  animation:fadeUp .8s 1.8s ease both;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:30px;height:1px;background:var(--gold);opacity:.5}
+.hero-logo{
+  width:80px;height:80px;border-radius:50%;
+  border:1px solid rgba(200,169,81,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:34px;margin-bottom:22px;
+  animation:fadeUp .8s 2s ease both;
+  position:relative;
+}
+.hero-logo::after{
+  content:'';position:absolute;inset:-10px;border-radius:50%;
+  border:1px solid rgba(200,169,81,.1);
+  animation:slowSpin 12s linear infinite;
+}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;
+  color:var(--cream);line-height:.95;letter-spacing:2px;
+  animation:fadeUp .8s 2.1s ease both;
+}
+.hero-title em{
+  display:block;font-style:italic;font-weight:300;
+  color:var(--gold);font-size:44px;
+}
+.hero-subtitle{
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--text2);margin-top:16px;
+  animation:fadeUp .8s 2.3s ease both;
+}
+.hero-divider{
+  width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:20px auto;animation:fadeUp .8s 2.4s ease both;
+}
+.hero-btns{display:flex;gap:12px;margin-top:4px;animation:fadeUp .8s 2.5s ease both}
+.btn-primary{
+  background:var(--gold);color:var(--dark);
+  padding:13px 28px;border-radius:2px;border:none;cursor:pointer;
+  font-family:'Jost',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  position:relative;overflow:hidden;transition:transform .2s,box-shadow .3s;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.25) 50%,transparent 100%);
+  transform:translateX(-100%);transition:.5s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(200,169,81,.35)}
+.btn-primary:hover::before{transform:translateX(100%)}
+.btn-secondary{
+  background:transparent;color:var(--cream);
+  padding:13px 28px;border-radius:2px;
+  border:1px solid rgba(200,169,81,.4);cursor:pointer;
+  font-family:'Jost',sans-serif;font-size:12px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  transition:border-color .3s,color .3s,transform .2s;
+}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-scroll{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:fadeUp .8s 2.8s ease both;
+}
+.hero-scroll span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text3)}
+.scroll-line{width:1px;height:40px;background:linear-gradient(180deg,var(--gold),transparent);animation:scrollBounce 2s ease infinite}
+@keyframes scrollBounce{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.6);opacity:.5}}
+
+.section-header{padding:40px 20px 4px;text-align:center;position:relative}
+.section-kicker{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--cream);line-height:1.15}
+.section-line{width:40px;height:1px;background:var(--gold);margin:14px auto 0;opacity:.6}
+
+.specials-scroll{display:flex;gap:14px;padding:20px 20px 4px;overflow-x:auto;scrollbar-width:none}
+.specials-scroll::-webkit-scrollbar{display:none}
+.special-card{
+  min-width:180px;border-radius:4px;overflow:hidden;
+  background:var(--dark3);border:1px solid rgba(200,169,81,.12);
+  flex-shrink:0;cursor:pointer;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s,box-shadow .3s;
+  opacity:0;transform:translateX(40px);
+}
+.special-card.animated{opacity:1;transform:translateX(0)}
+.special-card:hover{transform:translateY(-5px) scale(1.01);border-color:rgba(200,169,81,.35);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.sc-img{height:110px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;overflow:hidden}
+.sc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.5))}
+.sc-body{padding:12px}
+.sc-name{font-size:14px;font-weight:500;color:var(--cream);margin-bottom:4px}
+.sc-price{font-size:17px;font-weight:600;color:var(--gold)}
+.sc-orig{font-size:12px;color:var(--text3);text-decoration:line-through;margin-left:5px}
+
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px}
+.qa-card{
+  background:var(--dark3);border:1px solid rgba(200,169,81,.1);border-radius:4px;
+  padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  opacity:0;transform:translateY(24px);
+}
+.qa-card.animated{opacity:1;transform:translateY(0)}
+.qa-card:hover{background:var(--dark4);border-color:rgba(200,169,81,.3);transform:translateY(-4px)}
+.qa-icon{font-size:22px}
+.qa-label{font-size:10px;color:var(--text2);letter-spacing:.5px;text-align:center}
+
+.promo-strip{
+  margin:8px 20px 20px;padding:18px 20px;
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  border:1px solid rgba(200,169,81,.2);border-radius:4px;
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateY(24px);transition:all .5s ease;
+}
+.promo-strip.animated{opacity:1;transform:translateY(0)}
+.promo-strip::before{
+  content:'✦';position:absolute;right:-10px;top:-14px;
+  font-size:80px;color:rgba(200,169,81,.06);
+  transform:rotate(15deg);
+}
+.promo-strip h4{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--cream);margin-bottom:4px}
+.promo-strip p{font-size:12px;color:rgba(242,232,213,.65);margin-bottom:12px}
+
+/* ═══════════ MENU ═══════════ */
+.menu-top{
+  background:var(--dark2);padding:20px 20px 0;
+  position:sticky;top:0;z-index:50;
+  border-bottom:1px solid rgba(200,169,81,.08);
+}
+.menu-top-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--cream);margin-bottom:14px}
+.cat-rail{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}
+.cat-rail::-webkit-scrollbar{display:none}
+.cat-pill{
+  white-space:nowrap;padding:8px 18px;border-radius:2px;
+  border:1px solid rgba(200,169,81,.2);background:transparent;
+  color:var(--text2);font-size:12px;cursor:pointer;
+  font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.5px;
+  transition:all .25s ease;position:relative;overflow:hidden;
+}
+.cat-pill::before{
+  content:'';position:absolute;inset:0;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;transition:.3s;z-index:-1;
+}
+.cat-pill:hover::before,.cat-pill.active::before{transform:scaleX(1)}
+.cat-pill:hover,.cat-pill.active{color:var(--dark);border-color:var(--gold)}
+
+.menu-grid{padding:14px 20px}
+.menu-card{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 0;border-bottom:1px solid rgba(255,255,255,.04);
+  opacity:0;transform:translateY(20px);transition:opacity .4s ease,transform .4s ease;
+  cursor:default;
+}
+.menu-card.animated{opacity:1;transform:translateY(0)}
+.menu-card:last-child{border-bottom:none}
+.mc-emoji{
+  width:66px;height:66px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  background:var(--dark3);border:1px solid rgba(200,169,81,.08);
+  flex-shrink:0;transition:transform .3s;
+}
+.menu-card:hover .mc-emoji{transform:scale(1.08)}
+.mc-info{flex:1;min-width:0}
+.mc-name{font-size:14px;font-weight:500;color:var(--cream);margin-bottom:3px}
+.mc-desc{font-size:11px;color:var(--text3);line-height:1.5;margin-bottom:5px}
+.mc-price{font-size:16px;font-weight:600;color:var(--gold)}
+.add-btn{
+  width:34px;height:34px;border-radius:2px;
+  background:rgba(200,169,81,.1);border:1px solid rgba(200,169,81,.25);
+  cursor:pointer;font-size:18px;color:var(--gold);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+}
+.add-btn:hover{background:var(--gold);color:var(--dark);transform:scale(1.12)}
+.add-btn:active{transform:scale(.92)}
+
+.cart-bar{
+  position:fixed;bottom:72px;left:50%;transform:translateX(-50%) translateY(20px);
+  width:calc(100% - 40px);max-width:390px;
+  background:var(--gold);border-radius:4px;
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;opacity:0;pointer-events:none;
+  transition:opacity .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1);
+  z-index:180;box-shadow:0 8px 30px rgba(200,169,81,.4);
+}
+.cart-bar.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:all}
+.cart-bar-left{display:flex;align-items:center;gap:10px}
+.cart-bar-count{
+  background:var(--dark);color:var(--gold);
+  width:26px;height:26px;border-radius:2px;
+  font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.cart-bar-text{font-size:13px;font-weight:600;color:var(--dark)}
+.cart-bar-price{font-size:16px;font-weight:700;color:var(--dark)}
+
+/* ═══════════ BOOKING ═══════════ */
+.booking-hero{
+  height:200px;background:linear-gradient(135deg,var(--green),var(--dark3));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;position:relative;overflow:hidden;
+}
+.booking-hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:repeating-linear-gradient(45deg,rgba(200,169,81,.03) 0px,rgba(200,169,81,.03) 1px,transparent 1px,transparent 20px);
+}
+.booking-hero h2{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--cream);position:relative}
+.booking-hero p{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:8px;position:relative}
+
+.form-wrap{padding:24px 20px}
+.form-group{margin-bottom:18px;opacity:0;transform:translateX(-20px);transition:opacity .4s ease,transform .4s ease}
+.form-group.animated{opacity:1;transform:translateX(0)}
+.form-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:7px;display:block;font-weight:500}
+.form-input{
+  width:100%;background:var(--dark3);
+  border:1px solid rgba(200,169,81,.15);border-radius:2px;
+  padding:13px 16px;color:var(--text);font-size:14px;
+  font-family:'Jost',sans-serif;outline:none;
+  transition:border-color .3s,box-shadow .3s;
+}
+.form-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,169,81,.08)}
+.form-input::placeholder{color:var(--text3)}
+.guest-ctrl{
+  background:var(--dark3);border:1px solid rgba(200,169,81,.15);border-radius:2px;
+  padding:10px 16px;display:flex;align-items:center;justify-content:space-between;
+}
+.guest-btns{display:flex;align-items:center;gap:14px}
+.g-btn{
+  width:30px;height:30px;border-radius:2px;
+  border:1px solid rgba(200,169,81,.3);background:transparent;
+  color:var(--gold);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);
+}
+.g-btn:hover{background:var(--gold);color:var(--dark)}
+.g-num{font-size:18px;font-weight:600;color:var(--cream);min-width:22px;text-align:center}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:7px}
+.t-btn{
+  padding:11px 6px;border-radius:2px;
+  border:1px solid rgba(200,169,81,.15);background:transparent;
+  color:var(--text2);font-size:12px;cursor:pointer;font-weight:500;
+  transition:all .25s ease;text-align:center;font-family:'Jost',sans-serif;
+  position:relative;overflow:hidden;
+}
+.t-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:.3s;z-index:-1}
+.t-btn:hover:not(.unavail)::before,.t-btn.sel::before{transform:scaleX(1)}
+.t-btn:hover:not(.unavail),.t-btn.sel{color:var(--dark);border-color:var(--gold)}
+.t-btn.unavail{opacity:.3;cursor:not-allowed}
+.unavail-label{font-size:9px;display:block;color:var(--text3);margin-top:2px}
+
+/* ═══════════ DEALS ═══════════ */
+.deals-head{padding:30px 20px 8px}
+.deals-head h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--cream)}
+.deals-head p{font-size:12px;color:var(--text2);margin-top:5px;letter-spacing:.3px}
+.deal-card{
+  margin:12px 20px;border-radius:4px;overflow:hidden;
+  border:1px solid rgba(200,169,81,.12);
+  opacity:0;transform:translateY(28px);transition:all .5s cubic-bezier(.34,1.56,.64,1);
+}
+.deal-card.animated{opacity:1;transform:translateY(0)}
+.deal-card:hover{border-color:rgba(200,169,81,.3);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.deal-top{padding:20px;position:relative;overflow:hidden}
+.deal-top::after{
+  content:'';position:absolute;right:-30px;top:-30px;
+  width:130px;height:130px;border-radius:50%;
+  background:rgba(200,169,81,.07);
+}
+.deal-badge{
+  display:inline-block;background:var(--gold);color:var(--dark);
+  font-size:9px;font-weight:700;padding:3px 10px;border-radius:2px;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;
+}
+.deal-top h3{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--cream);margin-bottom:4px}
+.deal-top p{font-size:12px;color:rgba(242,232,213,.6)}
+.deal-bottom{padding:14px 20px;background:rgba(0,0,0,.2);display:flex;align-items:center;justify-content:space-between}
+.code-box{
+  background:rgba(200,169,81,.07);border:1px dashed rgba(200,169,81,.35);border-radius:2px;
+  padding:8px 14px;font-size:15px;font-weight:700;color:var(--gold);
+  letter-spacing:3px;font-family:monospace;
+}
+.copy-btn{
+  background:transparent;border:1px solid rgba(200,169,81,.3);border-radius:2px;
+  padding:8px 14px;color:var(--gold);font-size:11px;font-weight:600;
+  cursor:pointer;font-family:'Jost',sans-serif;letter-spacing:.5px;
+  transition:all .25s ease;display:flex;align-items:center;gap:5px;
+  position:relative;overflow:hidden;
+}
+.copy-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:.3s;z-index:-1}
+.copy-btn:hover::before{transform:scaleX(1)}
+.copy-btn:hover{color:var(--dark)}
+.copy-btn.ok{background:rgba(40,167,69,.12);border-color:rgba(40,167,69,.4);color:#4CAF50}
+.copy-btn.ok::before{display:none}
+
+.lead-box{
+  margin:14px 20px 24px;border-radius:4px;
+  background:linear-gradient(135deg,rgba(22,49,31,.8),var(--dark3));
+  border:1px solid rgba(200,169,81,.18);padding:22px;
+  opacity:0;transform:translateY(28px);transition:all .5s .3s ease;
+}
+.lead-box.animated{opacity:1;transform:translateY(0)}
+.lead-box h3{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--cream);margin-bottom:5px}
+.lead-box p{font-size:12px;color:var(--text2);margin-bottom:16px;line-height:1.6}
+.interest-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.int-btn{
+  padding:10px;border-radius:2px;
+  border:1px solid rgba(200,169,81,.15);background:transparent;
+  color:var(--text2);font-size:12px;cursor:pointer;
+  font-family:'Jost',sans-serif;font-weight:500;transition:all .25s;text-align:center;
+}
+.int-btn:hover,.int-btn.on{
+  background:rgba(200,169,81,.1);color:var(--gold);border-color:var(--gold);
+}
+
+/* ═══════════ FAQ ═══════════ */
+.faq-head{padding:30px 20px 8px}
+.faq-head h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--cream)}
+.faq-head p{font-size:12px;color:var(--text2);margin-top:5px}
+.faq-item{
+  margin:0 20px 8px;border-radius:2px;
+  background:var(--dark3);border:1px solid rgba(200,169,81,.08);overflow:hidden;
+  opacity:0;transform:translateY(20px);transition:opacity .4s ease,transform .4s ease,border-color .3s;
+}
+.faq-item.animated{opacity:1;transform:translateY(0)}
+.faq-item:hover{border-color:rgba(200,169,81,.2)}
+.faq-q{
+  padding:16px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.faq-q-text{font-size:14px;font-weight:500;color:var(--cream);line-height:1.4}
+.faq-icon{
+  width:26px;height:26px;flex-shrink:0;border-radius:2px;
+  background:rgba(200,169,81,.08);border:1px solid rgba(200,169,81,.15);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:16px;transition:all .3s;
+}
+.faq-item.open .faq-icon{background:var(--gold);color:var(--dark);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.faq-a p{padding:0 16px 16px;font-size:13px;color:var(--text2);line-height:1.75}
+
+/* ═══════════ MODALS ═══════════ */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0);z-index:300;
+  display:flex;align-items:flex-end;justify-content:center;
+  pointer-events:none;transition:background .3s;
+}
+.overlay.open{background:rgba(0,0,0,.75);pointer-events:all}
+.sheet{
+  background:var(--dark2);border-radius:12px 12px 0 0;
+  width:430px;max-width:100vw;max-height:85vh;
+  overflow-y:auto;padding:20px;
+  transform:translateY(100%);transition:transform .45s cubic-bezier(.34,1.2,.64,1);
+  border-top:1px solid rgba(200,169,81,.15);
+}
+.overlay.open .sheet{transform:translateY(0)}
+.sheet-handle{width:36px;height:3px;background:rgba(200,169,81,.25);border-radius:2px;margin:0 auto 18px}
+.sheet-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cream);margin-bottom:16px}
+.sheet-close{
+  float:right;background:rgba(255,255,255,.05);border:none;border-radius:50%;
+  width:30px;height:30px;cursor:pointer;color:var(--text2);font-size:16px;
+  display:flex;align-items:center;justify-content:center;transition:.2s;
+}
+.sheet-close:hover{background:rgba(255,255,255,.1)}
+
+.cart-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);
+}
+.cr-name{font-size:13px;color:var(--text);font-weight:500}
+.cr-price{font-size:13px;color:var(--gold);font-weight:600}
+.qty-ctrl{display:flex;align-items:center;gap:10px}
+.qb{
+  width:26px;height:26px;border-radius:2px;
+  border:1px solid rgba(200,169,81,.25);background:transparent;
+  color:var(--gold);cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);
+}
+.qb:hover{background:var(--gold);color:var(--dark)}
+.qn{font-size:14px;font-weight:600;min-width:18px;text-align:center}
+.total-row{display:flex;justify-content:space-between;padding:16px 0 0;margin-top:8px}
+.total-label{font-size:14px;color:var(--text2);letter-spacing:.5px;text-transform:uppercase}
+.total-val{font-size:22px;font-weight:700;color:var(--gold)}
+.btn-block{
+  width:100%;padding:15px;border-radius:2px;border:none;cursor:pointer;
+  font-family:'Jost',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;margin-top:12px;
+  position:relative;overflow:hidden;transition:transform .2s;
+}
+.btn-block::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.15);transform:translateX(-100%);transition:.4s}
+.btn-block:hover::before{transform:translateX(100%)}
+.btn-block:hover{transform:translateY(-1px)}
+.btn-gold-block{background:var(--gold);color:var(--dark)}
+.btn-ghost-block{background:transparent;color:var(--text2);border:1px solid rgba(255,255,255,.1);margin-top:8px}
+
+/* CONFIRM */
+.confirm-wrap{padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.confirm-ring{
+  width:88px;height:88px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green2),var(--green));
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;margin-bottom:20px;
+  animation:ringIn .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes ringIn{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1) rotate(0)}}
+.confirm-title{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--cream);margin-bottom:6px}
+.confirm-sub{font-size:12px;color:var(--text2);letter-spacing:.5px}
+.ref-box{
+  background:rgba(200,169,81,.06);
+  border:1px dashed rgba(200,169,81,.4);border-radius:2px;
+  padding:12px 28px;margin:16px 0 6px;
+  font-size:22px;font-weight:700;color:var(--gold);
+  letter-spacing:4px;font-family:monospace;
+}
+.conf-table{width:100%;margin-top:14px;background:var(--dark3);border-radius:2px;overflow:hidden;border:1px solid rgba(200,169,81,.08)}
+.conf-row{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04)}
+.conf-row:last-child{border:none}
+.conf-row span{font-size:12px;color:var(--text3)}
+.conf-row strong{font-size:12px;color:var(--text);font-weight:500}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+select.form-input{
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235A4A32' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">🌿</div>
+  <div class="splash-name">Saffron Grove</div>
+  <div class="splash-tag">Fine Dining Experience</div>
+  <div class="splash-bar"></div>
+</div>
+
+<!-- ═══ SCREEN: HOME ═══ -->
+<div class="screen active" id="sc-home">
+  <div class="hero">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-bg-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Est. 2012 &nbsp;✦&nbsp; Fine Dining</div>
+      <div class="hero-logo">🌿</div>
+      <h1 class="hero-title">Saffron<em>Grove</em></h1>
+      <p class="hero-subtitle">An Unforgettable Culinary Journey</p>
+      <div class="hero-divider"></div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showScreen('sc-menu')">View Menu</button>
+        <button class="btn-secondary" onclick="showScreen('sc-booking')">Reserve Table</button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+
+  <div class="section-header reveal">
+    <div class="section-kicker">Weekend Highlights</div>
+    <div class="section-title">Today's<br><em style="font-style:italic;font-family:'Cormorant Garamond',serif">Specials</em></div>
+    <div class="section-line"></div>
+  </div>
+  <div class="specials-scroll">
+    <div class="special-card" style="transition-delay:.05s">
+      <div class="sc-img" style="background:linear-gradient(135deg,#1B3A2A,#2A5A3E)">🥩</div>
+      <div class="sc-body">
+        <div class="sc-name">Saffron Lamb Rack</div>
+        <div><span class="sc-price">$42</span><span class="sc-orig">$55</span></div>
+      </div>
+    </div>
+    <div class="special-card" style="transition-delay:.12s">
+      <div class="sc-img" style="background:linear-gradient(135deg,#2A1A0A,#4A2E10)">🦞</div>
+      <div class="sc-body">
+        <div class="sc-name">Grilled Lobster</div>
+        <div><span class="sc-price">$58</span><span class="sc-orig">$72</span></div>
+      </div>
+    </div>
+    <div class="special-card" style="transition-delay:.19s">
+      <div class="sc-img" style="background:linear-gradient(135deg,#1A0A2A,#3A1A5A)">🍮</div>
+      <div class="sc-body">
+        <div class="sc-name">Gold Crème Brûlée</div>
+        <div><span class="sc-price">$14</span><span class="sc-orig">$18</span></div>
+      </div>
+    </div>
+    <div class="special-card" style="transition-delay:.26s">
+      <div class="sc-img" style="background:linear-gradient(135deg,#0A1A2A,#1A3A5A)">🐠</div>
+      <div class="sc-body">
+        <div class="sc-name">Pan-Seared Sea Bass</div>
+        <div><span class="sc-price">$38</span><span class="sc-orig">$48</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header reveal" style="padding-top:28px">
+    <div class="section-kicker">Discover More</div>
+    <div class="section-title">Quick<br><em style="font-style:italic;font-family:'Cormorant Garamond',serif">Access</em></div>
+    <div class="section-line"></div>
+  </div>
+  <div class="qa-grid">
+    <div class="qa-card" onclick="showScreen('sc-menu')" style="transition-delay:.05s"><div class="qa-icon">🍽️</div><div class="qa-label">Our Menu</div></div>
+    <div class="qa-card" onclick="showScreen('sc-booking')" style="transition-delay:.10s"><div class="qa-icon">📅</div><div class="qa-label">Reserve</div></div>
+    <div class="qa-card" onclick="showScreen('sc-deals')" style="transition-delay:.15s"><div class="qa-icon">🎁</div><div class="qa-label">Deals</div></div>
+    <div class="qa-card" onclick="showScreen('sc-faq')" style="transition-delay:.20s"><div class="qa-icon">💬</div><div class="qa-label">Help</div></div>
+  </div>
+
+  <div class="promo-strip reveal">
+    <h4>🎉 Weekend Grill Feast</h4>
+    <p>20% off all grill items this Saturday & Sunday. Limited seats available!</p>
+    <button class="btn-primary" onclick="showScreen('sc-deals')">Claim Offer</button>
+  </div>
+</div>
+
+<!-- ═══ SCREEN: MENU ═══ -->
+<div class="screen" id="sc-menu">
+  <div class="menu-top">
+    <div class="menu-top-title">Our Menu</div>
+    <div class="cat-rail">
+      <button class="cat-pill active" onclick="filterMenu('all',this)">All</button>
+      <button class="cat-pill" onclick="filterMenu('starters',this)">Starters</button>
+      <button class="cat-pill" onclick="filterMenu('mains',this)">Mains</button>
+      <button class="cat-pill" onclick="filterMenu('grill',this)">Grill</button>
+      <button class="cat-pill" onclick="filterMenu('desserts',this)">Desserts</button>
+      <button class="cat-pill" onclick="filterMenu('beverages',this)">Beverages</button>
+    </div>
+  </div>
+  <div class="menu-grid" id="menu-list"></div>
+  <div class="cart-bar" id="cart-bar" onclick="openCart()">
+    <div class="cart-bar-left">
+      <div class="cart-bar-count" id="cb-count">0</div>
+      <div class="cart-bar-text">View Cart</div>
+    </div>
+    <div class="cart-bar-price" id="cb-price">$0</div>
+  </div>
+</div>
+
+<!-- ═══ SCREEN: BOOKING ═══ -->
+<div class="screen" id="sc-booking">
+  <div class="booking-hero">
+    <h2>Reserve a Table</h2>
+    <p>We'll Make It Memorable</p>
+  </div>
+  <div class="form-wrap">
+    <div class="form-group" style="transition-delay:.05s">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" id="b-name" type="text" placeholder="Your full name"/>
+    </div>
+    <div class="form-group" style="transition-delay:.10s">
+      <label class="form-label">Phone Number</label>
+      <input class="form-input" id="b-phone" type="tel" placeholder="+1 (555) 000-0000"/>
+    </div>
+    <div class="form-group" style="transition-delay:.15s">
+      <label class="form-label">Date</label>
+      <input class="form-input" id="b-date" type="date"/>
+    </div>
+    <div class="form-group" style="transition-delay:.20s">
+      <label class="form-label">Number of Guests</label>
+      <div class="guest-ctrl">
+        <span style="font-size:13px;color:var(--text2)">Guests</span>
+        <div class="guest-btns">
+          <button class="g-btn" onclick="chGuests(-1)">−</button>
+          <span class="g-num" id="gnum">2</span>
+          <button class="g-btn" onclick="chGuests(1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="form-group" style="transition-delay:.25s">
+      <label class="form-label">Select Time Slot</label>
+      <div class="time-grid" id="time-grid"></div>
+    </div>
+    <button class="btn-block btn-gold-block" style="margin-top:8px" onclick="doBooking()">Book My Table</button>
+    <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:10px;letter-spacing:.3px">Free cancellation up to 2 hours before reservation</p>
+  </div>
+</div>
+
+<!-- ═══ SCREEN: DEALS ═══ -->
+<div class="screen" id="sc-deals">
+  <div class="deals-head">
+    <div class="section-kicker">Exclusive Savings</div>
+    <h2>Deals &amp; Offers</h2>
+    <p>Special rewards for our valued guests</p>
+  </div>
+  <div id="deal-list"></div>
+  <div class="lead-box" id="lead-box">
+    <h3>🔐 Unlock 25% Off</h3>
+    <p>Share your details to receive an exclusive VIP discount code directly to your inbox</p>
+    <input class="form-input" id="l-name" type="text" placeholder="Your Name" style="margin-bottom:10px"/>
+    <input class="form-input" id="l-email" type="email" placeholder="Email Address" style="margin-bottom:10px"/>
+    <input class="form-input" id="l-phone" type="tel" placeholder="Phone / WhatsApp" style="margin-bottom:14px"/>
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px">Dining Interest</div>
+    <div class="interest-grid">
+      <button class="int-btn" onclick="this.classList.toggle('on')">🥩 Fine Dining</button>
+      <button class="int-btn" onclick="this.classList.toggle('on')">🎉 Events</button>
+      <button class="int-btn" onclick="this.classList.toggle('on')">💑 Date Night</button>
+      <button class="int-btn" onclick="this.classList.toggle('on')">👨‍👩‍👧 Family</button>
+    </div>
+    <button class="btn-block btn-gold-block" style="margin-top:14px" onclick="doLead()">Unlock My Discount</button>
+  </div>
+</div>
+
+<!-- ═══ SCREEN: FAQ ═══ -->
+<div class="screen" id="sc-faq">
+  <div class="faq-head">
+    <div class="section-kicker">Need Help?</div>
+    <h2>Frequently Asked<br>Questions</h2>
+  </div>
+  <div id="faq-list"></div>
+  <div style="height:20px"></div>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="cart-overlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" onclick="closeOverlay('cart-overlay')">✕</button>
+    <div class="sheet-title">Your Order</div>
+    <div id="cart-items-list"></div>
+    <div class="total-row">
+      <span class="total-label">Total</span>
+      <span class="total-val" id="cart-total">$0</span>
+    </div>
+    <button class="btn-block btn-gold-block" onclick="placeOrder()">Place Order &amp; Pay</button>
+    <button class="btn-block btn-ghost-block" onclick="closeOverlay('cart-overlay')">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- CONFIRM OVERLAY -->
+<div class="overlay" id="confirm-overlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="confirm-wrap">
+      <div class="confirm-ring" id="c-icon">✓</div>
+      <div class="confirm-title" id="c-title">Confirmed!</div>
+      <div class="confirm-sub" id="c-sub">Your booking is all set</div>
+      <div class="ref-box" id="c-ref">SG-000000</div>
+      <p style="font-size:11px;color:var(--text3);letter-spacing:.5px">Save this reference number</p>
+      <div class="conf-table" id="c-details"></div>
+      <button class="btn-block btn-gold-block" style="margin-top:20px" onclick="closeOverlay('confirm-overlay')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showScreen('sc-home')" id="nav-home">
+    <div class="nav-dot"></div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="nav-btn" onclick="showScreen('sc-menu')" id="nav-menu">
+    <div class="nav-dot"></div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    <span>Menu</span>
+  </button>
+  <button class="nav-btn" onclick="showScreen('sc-booking')" id="nav-booking">
+    <div class="nav-dot"></div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Reserve</span>
+  </button>
+  <button class="nav-btn" onclick="showScreen('sc-deals')" id="nav-deals">
+    <div class="nav-dot"></div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    <span>Deals</span>
+  </button>
+  <button class="nav-btn" onclick="showScreen('sc-faq')" id="nav-faq">
+    <div class="nav-dot"></div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>Help</span>
+  </button>
+</nav>
+
+<script>
+/* ── DATA ── */
+const MENU=[
+  {id:1,cat:'starters',n:'Saffron Bruschetta',d:'Grilled sourdough, heritage tomatoes, basil, gold oil',p:14,e:'🍞'},
+  {id:2,cat:'starters',n:'Tuna Tartare',d:'Sesame-crusted yellowfin, avocado, ponzu dressing',p:22,e:'🐟'},
+  {id:3,cat:'starters',n:'Burrata & Prosciutto',d:'Creamy burrata, 24-month cured ham, truffle honey',p:19,e:'🧀'},
+  {id:4,cat:'mains',n:'Pan-Seared Sea Bass',d:'Herb crust, lemon beurre blanc, roasted vegetables',p:38,e:'🐠'},
+  {id:5,cat:'mains',n:'Wild Mushroom Risotto',d:'Arborio rice, truffle oil, parmesan, porcini foam',p:28,e:'🍚'},
+  {id:6,cat:'mains',n:'Duck Confit',d:'Slow-cooked duck leg, cherry jus, dauphinoise potatoes',p:42,e:'🦆'},
+  {id:7,cat:'grill',n:'Wagyu Ribeye 300g',d:'A5 grade, chimichurri, roasted bone marrow',p:85,e:'🥩'},
+  {id:8,cat:'grill',n:'Grilled Lobster Tail',d:'Drawn butter, charred lemon, herb oil',p:62,e:'🦞'},
+  {id:9,cat:'grill',n:'Saffron Lamb Rack',d:'French-trimmed, pistachio crust, mint jus',p:48,e:'🍖'},
+  {id:10,cat:'desserts',n:'Gold Crème Brûlée',d:'Vanilla bean custard, caramelized sugar, edible gold',p:14,e:'🍮'},
+  {id:11,cat:'desserts',n:'Chocolate Fondant',d:'Warm dark chocolate, vanilla ice cream, gold dust',p:16,e:'🍫'},
+  {id:12,cat:'desserts',n:'Baklava Selection',d:'Pistachio & rose, honey syrup, clotted cream',p:12,e:'🍯'},
+  {id:13,cat:'beverages',n:'Saffron Lemonade',d:'House-pressed lemon, saffron syrup, rosemary',p:9,e:'🍋'},
+  {id:14,cat:'beverages',n:'Mango Lassi Royale',d:'Alphonso mango, cultured yogurt, cardamom',p:10,e:'🥭'},
+  {id:15,cat:'beverages',n:'Sparkling Grove Water',d:'Naturally carbonated, orange blossom, mint',p:7,e:'💧'},
+];
+const DEALS=[
+  {badge:'Weekend Only',title:'Grill Feast 20% Off',desc:'All grill items every Saturday & Sunday',code:'GRILL20',bg:'linear-gradient(135deg,#16311F,#1E4228)'},
+  {badge:'New Member',title:'First Visit Free Dessert',desc:'Enjoy any dessert on us with your first visit',code:'SWEET1ST',bg:'linear-gradient(135deg,#2A1A0A,#4A2A10)'},
+  {badge:'Date Night',title:"Couple's Special — 2 for 1",desc:'Two set dinners at the price of one, every Tuesday',code:'DATE2FOR1',bg:'linear-gradient(135deg,#1A0A2A,#3A1050)'},
+];
+const FAQS=[
+  {q:'What are your opening hours?',a:'We are open daily from 12:00 PM to 11:00 PM. Last kitchen orders at 10:30 PM. Open on all public holidays with special festive menus.'},
+  {q:'Where is Saffron Grove located?',a:'42 Amber Lane, Downtown District. Complimentary valet parking from 6 PM. A 3-minute walk from Central Metro Station.'},
+  {q:'What payment methods do you accept?',a:'All major credit/debit cards (Visa, Mastercard, Amex), Apple Pay, Google Pay, and cash. No upfront charges for reservations.'},
+  {q:'What is your cancellation policy?',a:'Free cancellation up to 2 hours before your reservation. Late cancellations may incur a $15 per person fee. Call or message us to cancel.'},
+  {q:'Do you offer delivery or takeaway?',a:'Yes! Delivery within 5km radius via our website or phone, 30–45 minutes. Minimum order $35 for delivery.'},
+  {q:'Do you cater for dietary requirements?',a:'Vegan, vegetarian, gluten-free, and halal options clearly marked on our menu. Please inform us of severe allergies when booking.'},
+  {q:'Can I host a private event?',a:'Private dining room for up to 30 guests. Full restaurant buyouts available for larger events. Email events@saffrongrove.com for inquiries.'},
+  {q:'Is there a dress code?',a:'Smart casual for dinner service after 6 PM. Sportswear and flip-flops not permitted in the evening. Lunch is casual.'},
+];
+const SLOTS=['12:00 PM','1:00 PM','2:00 PM','6:00 PM','7:00 PM','7:30 PM','8:00 PM','8:30 PM','9:00 PM','10:00 PM'];
+const UNAVAIL=['7:00 PM','8:00 PM'];
+
+let cart={}, guests=2, selTime='';
+
+/* ── PARTICLES ── */
+function makeParticles(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');p.className='particle';
+    p.style.cssText=`left:${Math.random()*100}%;bottom:${Math.random()*30}%;width:${Math.random()*2+1}px;height:${Math.random()*2+1}px;animation-duration:${Math.random()*8+5}s;animation-delay:${Math.random()*6}s;opacity:.4`;
+    c.appendChild(p);
+  }
+}
+
+/* ── SPLASH ── */
+setTimeout(()=>{
+  document.getElementById('splash').classList.add('hide');
+  setTimeout(()=>{
+    document.getElementById('splash').style.display='none';
+    activateScreen('sc-home');
+    initScrollObserver();
+  },800);
+},2600);
+
+/* ── SCREEN NAVIGATION ── */
+const NAV_MAP={'sc-home':'nav-home','sc-menu':'nav-menu','sc-booking':'nav-booking','sc-deals':'nav-deals','sc-faq':'nav-faq'};
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>{s.classList.remove('active','visible')});
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  activateScreen(id);
+  if(NAV_MAP[id])document.getElementById(NAV_MAP[id]).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function activateScreen(id){
+  const s=document.getElementById(id);
+  s.classList.add('active');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    s.classList.add('visible');
+    triggerScreenAnims(id);
+  }));
+}
+
+/* ── SCROLL OBSERVER (reveal on scroll) ── */
+function initScrollObserver(){
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in','animated');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal,.special-card,.qa-card,.promo-strip,.deal-card,.lead-box,.faq-item,.form-group,.menu-card').forEach(el=>io.observe(el));
+}
+
+function triggerScreenAnims(id){
+  setTimeout(()=>{
+    const screen=document.getElementById(id);
+    screen.querySelectorAll('.reveal,.special-card,.qa-card,.promo-strip,.deal-card,.lead-box,.faq-item,.form-group,.menu-card').forEach(el=>{
+      const io=new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in','animated');io.unobserve(e.target)}});
+      },{threshold:.08});
+      io.observe(el);
+    });
+  },100);
+}
+
+/* ── MENU ── */
+function renderMenu(cat){
+  const items=cat==='all'?MENU:MENU.filter(i=>i.cat===cat);
+  document.getElementById('menu-list').innerHTML=items.map((item,idx)=>`
+    <div class="menu-card" style="transition-delay:${idx*0.06}s">
+      <div class="mc-emoji">${item.e}</div>
+      <div class="mc-info">
+        <div class="mc-name">${item.n}</div>
+        <div class="mc-desc">${item.d}</div>
+        <div class="mc-price">$${item.p}</div>
+      </div>
+      <button class="add-btn" onclick="addItem(${item.id})">+</button>
+    </div>
+  `).join('');
+  triggerScreenAnims('sc-menu');
+}
+function filterMenu(cat,btn){
+  document.querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat);
+}
+function addItem(id){
+  cart[id]=(cart[id]||0)+1;
+  updateCartBar();
+  const btn=event.target;
+  btn.style.transform='scale(1.4)';
+  setTimeout(()=>btn.style.transform='',200);
+}
+function updateCartBar(){
+  const total=Object.entries(cart).reduce((s,[id,q])=>{const i=MENU.find(x=>x.id==id);return s+(i?i.p*q:0);},0);
+  const count=Object.values(cart).reduce((s,q)=>s+q,0);
+  const bar=document.getElementById('cart-bar');
+  if(count>0){
+    bar.classList.add('show');
+    document.getElementById('cb-count').textContent=count;
+    document.getElementById('cb-price').textContent='$'+total;
+  } else bar.classList.remove('show');
+}
+function openCart(){
+  let html='',total=0;
+  Object.entries(cart).forEach(([id,qty])=>{
+    if(qty>0){
+      const item=MENU.find(i=>i.id==id);
+      if(item){total+=item.p*qty;html+=`<div class="cart-row"><div><div class="cr-name">${item.n}</div><div class="cr-price">$${item.p*qty}</div></div><div class="qty-ctrl"><button class="qb" onclick="chQty(${id},-1)">−</button><span class="qn">${qty}</span><button class="qb" onclick="chQty(${id},1)">+</button></div></div>`;}
+    }
+  });
+  document.getElementById('cart-items-list').innerHTML=html||'<p style="color:var(--text3);font-size:13px;text-align:center;padding:20px 0">Cart is empty</p>';
+  document.getElementById('cart-total').textContent='$'+total;
+  openOverlay('cart-overlay');
+}
+function chQty(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0)delete cart[id];
+  updateCartBar();openCart();
+}
+function placeOrder(){
+  const ref='SG-'+Math.random().toString(36).substr(2,6).toUpperCase();
+  const total=Object.entries(cart).reduce((s,[id,q])=>{const i=MENU.find(x=>x.id==id);return s+(i?i.p*q:0);},0);
+  const count=Object.values(cart).reduce((s,q)=>s+q,0);
+  closeOverlay('cart-overlay');
+  showConfirm('🍽️','Order Placed!','Your food is being prepared',ref,[
+    ['Items Ordered',count+' items'],['Total Amount','$'+total],['Est. Wait','25–35 mins'],['Status','✓ Confirmed'],
+  ]);
+  cart={};updateCartBar();
+}
+
+/* ── BOOKING ── */
+function renderSlots(){
+  document.getElementById('time-grid').innerHTML=SLOTS.map(t=>{
+    const u=UNAVAIL.includes(t);
+    return `<button class="t-btn${u?' unavail':''}" ${u?'disabled':''} onclick="selSlot('${t}',this)">${t}${u?'<span class="unavail-label">Full</span>':''}</button>`;
+  }).join('');
+}
+function selSlot(t,btn){
+  document.querySelectorAll('.t-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');selTime=t;
+}
+function chGuests(d){guests=Math.max(1,Math.min(20,guests+d));document.getElementById('gnum').textContent=guests}
+function doBooking(){
+  const name=document.getElementById('b-name').value.trim();
+  const phone=document.getElementById('b-phone').value.trim();
+  const date=document.getElementById('b-date').value;
+  if(!name)return alert('Please enter your name');
+  if(!phone)return alert('Please enter your phone number');
+  if(!date)return alert('Please select a date');
+  if(!selTime)return alert('Please select a time slot');
+  const ref='SG-'+Math.random().toString(36).substr(2,6).toUpperCase();
+  showConfirm('✓','Booking Confirmed!','See you at Saffron Grove',ref,[
+    ['Name',name],['Date',date],['Time',selTime],['Guests',guests+(guests===1?' person':' people')],['Phone',phone],
+  ]);
+}
+
+/* ── DEALS ── */
+function renderDeals(){
+  document.getElementById('deal-list').innerHTML=DEALS.map((d,i)=>`
+    <div class="deal-card" style="transition-delay:${i*0.1}s">
+      <div class="deal-top" style="background:${d.bg}">
+        <div class="deal-badge">${d.badge}</div>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+      </div>
+      <div class="deal-bottom">
+        <div class="code-box">${d.code}</div>
+        <button class="copy-btn" onclick="doCopy('${d.code}',this)">📋 Copy</button>
+      </div>
+    </div>
+  `).join('');
+}
+function doCopy(code,btn){
+  navigator.clipboard.writeText(code).catch(()=>{});
+  btn.textContent='✓ Copied!';btn.classList.add('ok');
+  setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('ok')},2000);
+}
+function doLead(){
+  const n=document.getElementById('l-name').value.trim();
+  const e=document.getElementById('l-email').value.trim();
+  const p=document.getElementById('l-phone').value.trim();
+  if(!n||!e||!p)return alert('Please fill in all fields to unlock your discount');
+  showConfirm('🎁','VIP Code Unlocked!','Your exclusive 25% discount','VIPSG25',[
+    ['Name',n],['Email',e],['Discount','25% OFF — VIPSG25'],['Valid','Next 30 days'],
+  ]);
+  document.getElementById('lead-box').innerHTML='<div style="text-align:center;padding:24px"><div style="font-size:40px;margin-bottom:12px">🎉</div><div style="font-family:Cormorant Garamond,serif;font-size:22px;color:var(--cream)">You\'re In!</div><p style="color:var(--text2);font-size:12px;margin-top:8px;line-height:1.6">Check your email for the VIP code</p></div>';
+}
+
+/* ── FAQ ── */
+function renderFAQ(){
+  document.getElementById('faq-list').innerHTML=FAQS.map((f,i)=>`
+    <div class="faq-item" style="transition-delay:${i*0.06}s">
+      <div class="faq-q" onclick="togFAQ(this)">
+        <span class="faq-q-text">${f.q}</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a"><p>${f.a}</p></div>
+    </div>
+  `).join('');
+}
+function togFAQ(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=null;});
+  if(!isOpen){
+    item.classList.add('open');
+    const a=item.querySelector('.faq-a');
+    a.style.maxHeight=a.scrollHeight+'px';
+  }
+}
+
+/* ── OVERLAYS ── */
+function openOverlay(id){document.getElementById(id).classList.add('open')}
+function closeOverlay(id){document.getElementById(id).classList.remove('open')}
+function showConfirm(icon,title,sub,ref,rows){
+  document.getElementById('c-icon').textContent=icon;
+  document.getElementById('c-title').textContent=title;
+  document.getElementById('c-sub').textContent=sub;
+  document.getElementById('c-ref').textContent=ref;
+  document.getElementById('c-details').innerHTML=rows.map(([k,v])=>`<div class="conf-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
+  openOverlay('confirm-overlay');
+}
+
+/* ── INIT ── */
+makeParticles();
+renderMenu('all');
+renderSlots();
+renderDeals();
+renderFAQ();
+document.getElementById('b-date').value=new Date().toISOString().split('T')[0];
+document.getElementById('b-date').min=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
